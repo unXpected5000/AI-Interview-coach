@@ -1,6 +1,13 @@
 # AI Interview Coach
 
-A full-stack interview practice application. Candidates manage and build resumes, get role-relevant questions, practice by typing or speaking, use a call-style spoken interview room, receive question-level coaching and a final report, and export session results.
+[![CI](https://github.com/unXpected5000/AI-Interview-coach/actions/workflows/ci.yml/badge.svg)](https://github.com/unXpected5000/AI-Interview-coach/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](backend/requirements.txt)
+[![React + Vite](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB.svg)](frontend/package.json)
+
+An open-source, privacy-first full-stack interview practice platform. Candidates manage and build resumes, get role-relevant questions, practice by typing or speaking, use a call-style spoken interview room with on-device speech models (Kokoro-82M TTS and Moonshine STT) and local MediaPipe framing metrics, receive question-level coaching and a final report, and export session results.
+
+> **Live Demo:** https://ai-interview-coach-3bj.pages.dev | **Docs:** [Deployment](DEPLOYMENT.md) · [Privacy Audit](PRIVACY_AUDIT.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Project layout
 
@@ -125,3 +132,9 @@ Camera measurements are optional and need explicit consent. Face visibility, fra
 
 
 Speech timing is estimated from browser recognition timestamps; it is not a full acoustic analysis. On-device speech recognition depends on browser and language-pack support; otherwise recognition may use the browser's online service. The live room currently uses browser TTS/STT and is not connected to a realtime voice API. Realtime voice can use a billable API and is not enabled in this project. Camera frames are processed locally, and camera values are approximate framing signals only; they do not measure confidence, emotion, or interview quality. The procedural 3D model uses state-driven mouth motion tied to TTS playback; it is not phoneme-accurate lip synchronization. Camera and microphone access requires browser permission and a secure context (localhost is treated as secure by browsers).
+
+## Contributing, Security & License
+
+- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) for local setup, testing commands, and pull request guidelines.
+- **Security:** Please report vulnerabilities privately following [SECURITY.md](SECURITY.md). See [PRIVACY_AUDIT.md](PRIVACY_AUDIT.md) for privacy architecture details.
+- **License:** Source code in this repository is licensed under the [MIT License](LICENSE). See the Third-party notices above regarding `kokoro-js` (Apache-2.0) and `phonemizer` / `espeak-ng` (GPL-3.0-or-later).
